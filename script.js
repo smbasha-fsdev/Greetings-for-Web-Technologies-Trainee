@@ -12,30 +12,36 @@ document.addEventListener("DOMContentLoaded", function () {
 
         backgroundMusic.volume = 0.35;
 
-        // Attempt automatic playback
-        backgroundMusic.play().catch(function () {
-
-            console.log("Autoplay blocked. Waiting for visitor interaction.");
-
-        });
-
-        // Retry playback after the visitor interacts
-        function startMusic() {
-
-            if (backgroundMusic.paused) {
-
-                backgroundMusic.play().catch(function (error) {
-                    console.log("Music playback unavailable:", error);
-                });
-
-            }
-
+        function removeMusicListeners() {
             document.removeEventListener("click", startMusic);
             document.removeEventListener("keydown", startMusic);
             document.removeEventListener("touchstart", startMusic);
+        }
+
+        function startMusic() {
+
+            if (!backgroundMusic.paused) {
+                removeMusicListeners();
+                return;
+            }
+
+            backgroundMusic.play()
+                .then(function () {
+                    console.log("Background music started successfully.");
+                    removeMusicListeners();
+                })
+                .catch(function (error) {
+                    console.log("Waiting for another interaction:", error);
+                });
 
         }
 
+        // Initial autoplay attempt
+        backgroundMusic.play().catch(function () {
+            console.log("Autoplay blocked. Waiting for visitor interaction.");
+        });
+
+        // Retry until playback succeeds
         document.addEventListener("click", startMusic);
         document.addEventListener("keydown", startMusic);
         document.addEventListener("touchstart", startMusic);
