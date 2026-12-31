@@ -1,0 +1,255 @@
+﻿/* =========================================
+   NEW YEAR 2027 GREETING CARD
+   Trainer: Pavitra MS Ma'am
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    background: linear-gradient(
+        135deg,
+        #fff1d6,
+        #f8c88a,
+        #e99a69,
+        #b85e4a
+    );
+    color: #573526;
+    overflow-x: hidden;
+}
+
+/* Main container */
+
+.greeting-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 20px;
+}
+
+/* Greeting card */
+
+.greeting-card {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    padding: 55px 65px;
+    text-align: center;
+    background: rgba(255, 250, 235, 0.94);
+    border: 3px solid #d69b43;
+    border-radius: 25px;
+    box-shadow: 0 18px 55px rgba(83, 42, 25, 0.25);
+    animation: cardEntrance 1.5s ease-out;
+}
+
+/* Top label */
+
+.top-label {
+    color: #a65b25;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin-bottom: 22px;
+}
+
+/* Decorative line */
+
+.decorative-line {
+    color: #d18b28;
+    font-size: 25px;
+    letter-spacing: 12px;
+    margin: 15px 0;
+}
+
+/* Main heading */
+
+h1 {
+    color: #9d432e;
+    font-size: clamp(38px, 7vw, 66px);
+    font-weight: bold;
+    margin-top: 12px;
+    text-shadow: 2px 3px 2px rgba(160, 91, 39, 0.15);
+}
+
+/* Year */
+
+.year {
+    font-family: Arial, sans-serif;
+    font-size: clamp(65px, 12vw, 105px);
+    font-weight: bold;
+    letter-spacing: 12px;
+    color: #c27b25;
+    margin: 5px 0 15px;
+    text-shadow: 3px 4px 0 rgba(153, 80, 28, 0.13);
+}
+
+/* Trainer greeting */
+
+.greeting-to {
+    font-size: 27px;
+    font-weight: bold;
+    color: #91452d;
+    margin: 25px 0 18px;
+}
+
+/* Greeting messages */
+
+.greeting-message,
+.appreciation-message,
+.closing-message {
+    font-size: 18px;
+    line-height: 1.9;
+    margin: 18px auto;
+    max-width: 680px;
+}
+
+/* Appreciation */
+
+.appreciation-message {
+    color: #80513b;
+}
+
+/* Technology section */
+
+.technology-section {
+    margin: 30px 0;
+    padding: 22px 15px;
+    border-top: 1px solid #e4c38b;
+    border-bottom: 1px solid #e4c38b;
+}
+
+.technology-section p {
+    font-size: 17px;
+    margin-bottom: 18px;
+    color: #98532f;
+    font-weight: bold;
+}
+
+/* Technology labels */
+
+.technology-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.technology-list span {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 25px;
+    background: #a65337;
+    color: #fff8e8;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 4px 9px rgba(100, 45, 25, 0.15);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.technology-list span:hover {
+    transform: translateY(-5px);
+    background: #d08b32;
+}
+
+/* Closing message */
+
+.closing-message {
+    color: #984b31;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+/* Signature */
+
+.signature {
+    margin-top: 35px;
+    color: #87452d;
+    font-size: 19px;
+    line-height: 1.9;
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    padding: 25px 20px;
+    text-align: center;
+    background: rgba(90, 43, 31, 0.92);
+    color: #fff1d6;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer p + p {
+    margin-top: 8px;
+}
+
+/* Card entrance animation */
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive design */
+
+@media screen and (max-width: 600px) {
+
+    .greeting-container {
+        padding: 25px 12px;
+    }
+
+    .greeting-card {
+        padding: 35px 20px;
+        border-radius: 18px;
+    }
+
+    .top-label {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .greeting-to {
+        font-size: 22px;
+    }
+
+    .greeting-message,
+    .appreciation-message,
+    .closing-message {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .technology-list {
+        gap: 8px;
+    }
+
+    .technology-list span {
+        font-size: 12px;
+        padding: 9px 13px;
+    }
+
+    .signature {
+        font-size: 16px;
+    }
+
+    footer {
+        font-size: 11px;
+    }
+}
