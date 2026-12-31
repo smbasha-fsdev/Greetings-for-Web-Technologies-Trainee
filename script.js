@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         function removeMusicListeners() {
             document.removeEventListener("click", startMusic);
+            document.removeEventListener("pointerdown", startMusic, true);
             document.removeEventListener("keydown", startMusic);
             document.removeEventListener("touchstart", startMusic);
         }
@@ -43,6 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Retry until playback succeeds
         document.addEventListener("click", startMusic);
+        document.addEventListener("pointerdown", startMusic, true);
         document.addEventListener("keydown", startMusic);
         document.addEventListener("touchstart", startMusic);
 
@@ -111,3 +113,4 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
