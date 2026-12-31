@@ -1,4 +1,4 @@
-﻿/* =========================================
+/* =========================================
    NEW YEAR 2027 GREETING CARD
    Trainer: Pavitra MS Ma'am
    ========================================= */
@@ -251,5 +251,49 @@ footer p + p {
 
     footer {
         font-size: 11px;
+    }
+}
+
+/* Background music control */
+
+.music-control {
+    margin-top: 25px;
+    text-align: center;
+}
+
+#musicToggle {
+    background: linear-gradient(135deg, #d99a35, #b96a32);
+    color: #fffaf0;
+    border: 2px solid #f1d18a;
+    border-radius: 30px;
+    padding: 13px 25px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(120, 65, 30, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#musicToggle:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(120, 65, 30, 0.35);
+}
+
+#musicToggle:active {
+    transform: scale(0.96);
+}
+
+#musicToggle:focus-visible {
+    outline: 3px solid #87452d;
+    outline-offset: 4px;
+}
+
+@media screen and (max-width: 600px) {
+    #musicToggle {
+        width: 100%;
+        max-width: 260px;
+        font-size: 14px;
+        padding: 12px 18px;
     }
 }

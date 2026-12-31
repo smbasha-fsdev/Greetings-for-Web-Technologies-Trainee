@@ -5,48 +5,56 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Background music
+    // Background music controls
     const backgroundMusic = document.getElementById("backgroundMusic");
+    const musicToggle = document.getElementById("musicToggle");
 
-    if (backgroundMusic) {
+    if (backgroundMusic && musicToggle) {
 
         backgroundMusic.volume = 0.35;
+        backgroundMusic.loop = true;
 
-        function removeMusicListeners() {
-            document.removeEventListener("click", startMusic);
-            document.removeEventListener("pointerdown", startMusic, true);
-            document.removeEventListener("keydown", startMusic);
-            document.removeEventListener("touchstart", startMusic);
-        }
+        function updateMusicButton() {
 
-        function startMusic() {
-
-            if (!backgroundMusic.paused) {
-                removeMusicListeners();
-                return;
+            if (backgroundMusic.paused) {
+                musicToggle.textContent = "♫ Play New Year Music";
+                musicToggle.setAttribute("aria-label", "Play New Year music");
+            } else {
+                musicToggle.textContent = "Ⅱ Pause Music";
+                musicToggle.setAttribute("aria-label", "Pause New Year music");
             }
 
-            backgroundMusic.play()
-                .then(function () {
-                    console.log("Background music started successfully.");
-                    removeMusicListeners();
-                })
-                .catch(function (error) {
-                    console.log("Waiting for another interaction:", error);
-                });
-
         }
 
-        // Initial autoplay attempt
-        backgroundMusic.play().catch(function () {
-            console.log("Autoplay blocked. Waiting for visitor interaction.");
+        // Play or pause music when button is clicked
+        musicToggle.addEventListener("click", function () {
+
+            if (backgroundMusic.paused) {
+
+                backgroundMusic.play()
+                    .then(function () {
+                        updateMusicButton();
+                    })
+                    .catch(function (error) {
+                        console.log("Music playback error:", error);
+                        updateMusicButton();
+                    });
+
+            } else {
+
+                backgroundMusic.pause();
+                updateMusicButton();
+
+            }
+
         });
 
-        // Retry until playback succeeds
-        document.addEventListener("click", startMusic);
-        document.addEventListener("pointerdown", startMusic, true);
-        document.addEventListener("keydown", startMusic);
-        document.addEventListener("touchstart", startMusic);
+        // Keep button text synchronized with audio state
+        backgroundMusic.addEventListener("play", updateMusicButton);
+        backgroundMusic.addEventListener("pause", updateMusicButton);
+        backgroundMusic.addEventListener("ended", updateMusicButton);
+
+        updateMusicButton();
 
     }
 
@@ -113,4 +121,3 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
-
