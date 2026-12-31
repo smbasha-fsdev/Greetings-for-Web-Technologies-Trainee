@@ -1,6 +1,14 @@
-﻿# New Year 2027 Greeting Card - Web Technologies
+﻿# Greetings-for-Web-Technologies-Trainee
 
-A creative and interactive New Year 2027 greeting card developed using HTML5, CSS3, and JavaScript to express gratitude and best wishes to Pavitra MS Ma'am, Web Technologies Trainer at Palle Technologies.
+Greetings-for-Web-Technologies-Trainee is a creative and interactive New Year 2027 greeting card developed using HTML5, CSS3, and JavaScript to express gratitude and best wishes to Pavitra MS Ma'am, Web Technologies Trainer at Palle Technologies.
+
+## Live Website
+
+https://smbasha-fsdev.github.io/Greetings-for-Web-Technologies-Trainee/
+
+## GitHub Repository
+
+https://github.com/smbasha-fsdev/Greetings-for-Web-Technologies-Trainee
 
 ## Project Overview
 
@@ -25,7 +33,7 @@ The greeting card features a warm visual theme, animated decorative elements, an
 
 ## Project Structure
 
-    Web-Technologies-Greeting/
+    Greetings-for-Web-Technologies-Trainee/
     |-- index.html
     |-- style.css
     |-- script.js
@@ -72,3 +80,4 @@ Palle Technologies is a Bengaluru-based software training, development, and staf
 ## License
 
 This project is intended as a personalized educational greeting-card project.
+
