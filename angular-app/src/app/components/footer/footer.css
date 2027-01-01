@@ -1,0 +1,41 @@
+﻿.site-footer {
+  width: 100%;
+  margin-top: auto;
+  padding: 28px 20px;
+  background: #172033;
+  border-top: 2px solid #d9a441;
+  color: #f5f1e8;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-content p {
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.project-credit {
+  color: #f3c969;
+  font-weight: 500;
+}
+
+.copyright {
+  margin-top: 16px !important;
+  color: #b9bdc7;
+  font-size: 12px !important;
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding: 22px 14px;
+  }
+
+  .footer-content p {
+    font-size: 13px;
+  }
+}

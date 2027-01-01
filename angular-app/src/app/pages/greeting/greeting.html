@@ -1,0 +1,68 @@
+﻿<section class="greeting-page">
+  <div class="greeting-card">
+
+    <p class="greeting-label">A SPECIAL NEW YEAR WISH</p>
+
+    <div class="greeting-decoration">✦ ✧ ✦</div>
+
+    <h1>Happy New Year <span>2027</span></h1>
+
+    <h2>Dear Pavitra MS Ma'am,</h2>
+
+    <p class="greeting-message">
+      As we welcome 2027, I sincerely wish you a year filled with
+      happiness, good health, success and countless beautiful moments.
+    </p>
+
+    <p class="appreciation-message">
+      Thank you for sharing your knowledge, guiding us through
+      Web Technologies and inspiring us to grow as aspiring developers.
+    </p>
+
+    <div class="technology-heading">Thank you for guiding us in</div>
+
+    <div class="technology-list">
+      <span>HTML5</span>
+      <span>CSS3</span>
+      <span>JavaScript</span>
+      <span>ReactJS</span>
+      <span>Angular</span>
+    </div>
+
+    <audio #backgroundMusic src="assets/audio/new-year-celebration.mp3" loop></audio>
+    <audio #spokenGreeting src="assets/audio/new-year-wish.mp3"></audio>
+
+    <button
+      type="button"
+      class="music-button"
+      (click)="toggleAudio()"
+      [attr.aria-label]="isPlaying ? 'Pause New Year music and voice' : 'Play New Year music and voice'">
+      {{ isPlaying ? '❚❚ Pause New Year Music & Voice' : '♫ Play New Year Music & Voice' }}
+    </button>
+
+    <p class="closing-message">
+      May this new year bring you new opportunities, greater achievements
+      and endless reasons to smile!
+    </p>
+
+    <div class="signature">
+      <p>With Respect and Best Wishes,</p>
+      <h3>Shaik Mahaboob Basha</h3>
+    </div>
+
+  </div>
+
+  <footer class="greeting-footer">
+    <p>
+      Palle Technologies is a Bengaluru-based software training,
+      development, and staffing institute founded in 2010.
+    </p>
+
+    <p>
+      Prepared by Shaik Mahaboob Basha
+      (Java &amp; Python Full Stack Development Intern Student).
+    </p>
+
+    <p>© 2027 New Year Greetings. All Rights Reserved.</p>
+  </footer>
+</section>

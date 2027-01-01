@@ -5,44 +5,61 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Background music controls
+    // Background music and spoken greeting controls
     const backgroundMusic = document.getElementById("backgroundMusic");
+    const spokenGreeting = document.getElementById("spokenGreeting");
     const musicToggle = document.getElementById("musicToggle");
 
-    if (backgroundMusic && musicToggle) {
+    if (backgroundMusic && spokenGreeting && musicToggle) {
 
         backgroundMusic.volume = 0.35;
         backgroundMusic.loop = true;
+        spokenGreeting.volume = 1;
 
         function updateMusicButton() {
 
-            if (backgroundMusic.paused) {
-                musicToggle.textContent = "♫ Play New Year Music";
-                musicToggle.setAttribute("aria-label", "Play New Year music");
+            if (backgroundMusic.paused && spokenGreeting.paused) {
+                musicToggle.textContent = "♫ Play New Year Music & Voice";
+                musicToggle.setAttribute(
+                    "aria-label",
+                    "Play New Year music and spoken greeting"
+                );
             } else {
-                musicToggle.textContent = "Ⅱ Pause Music";
-                musicToggle.setAttribute("aria-label", "Pause New Year music");
+                musicToggle.textContent = "Ⅱ Pause Music & Voice";
+                musicToggle.setAttribute(
+                    "aria-label",
+                    "Pause New Year music and spoken greeting"
+                );
             }
 
         }
 
-        // Play or pause music when button is clicked
+        // Play or pause both audio files
         musicToggle.addEventListener("click", function () {
 
-            if (backgroundMusic.paused) {
+            if (backgroundMusic.paused && spokenGreeting.paused) {
 
-                backgroundMusic.play()
+                spokenGreeting.currentTime = 0;
+
+                const musicPromise = backgroundMusic.play();
+                const greetingPromise = spokenGreeting.play();
+
+                Promise.all([musicPromise, greetingPromise])
                     .then(function () {
                         updateMusicButton();
                     })
                     .catch(function (error) {
-                        console.log("Music playback error:", error);
+                        console.log("Audio playback error:", error);
                         updateMusicButton();
                     });
 
             } else {
 
                 backgroundMusic.pause();
+                spokenGreeting.pause();
+
+                spokenGreeting.currentTime = 0;
+
                 updateMusicButton();
 
             }
@@ -52,7 +69,14 @@ document.addEventListener("DOMContentLoaded", function () {
         // Keep button text synchronized with audio state
         backgroundMusic.addEventListener("play", updateMusicButton);
         backgroundMusic.addEventListener("pause", updateMusicButton);
-        backgroundMusic.addEventListener("ended", updateMusicButton);
+
+        spokenGreeting.addEventListener("play", updateMusicButton);
+        spokenGreeting.addEventListener("pause", updateMusicButton);
+
+        // Continue background music after the spoken greeting ends
+        spokenGreeting.addEventListener("ended", function () {
+            updateMusicButton();
+        });
 
         updateMusicButton();
 

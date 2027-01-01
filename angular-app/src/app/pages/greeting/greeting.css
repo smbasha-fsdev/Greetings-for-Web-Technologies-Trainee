@@ -1,0 +1,298 @@
+.greeting-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 35px 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(115deg, #ffe5a8 0%, #f8b477 48%, #ed956e 100%);
+}
+
+.greeting-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 465px;
+  padding: 28px 35px;
+  text-align: center;
+  color: #713e2d;
+  background: #fff9e9;
+  border: 1px solid #e8c98e;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(111, 65, 36, 0.18);
+  animation: cardEntrance 1s ease both;
+}
+
+.greeting-label {
+  margin: 0;
+  color: #93603b;
+  font-family: Georgia, serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.greeting-decoration {
+  margin: 15px 0;
+  color: #c18b28;
+  font-size: 17px;
+  text-shadow: 0 0 8px rgba(193, 139, 40, 0.3);
+}
+
+.greeting-card h1 {
+  margin: 20px 0;
+  color: #934b36;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 5vw, 39px);
+  line-height: 1.2;
+}
+
+.greeting-card h1 span {
+  display: block;
+  color: #c18b28;
+  font-family: Arial, sans-serif;
+  font-size: 1.45em;
+  letter-spacing: 5px;
+}
+
+.greeting-card h2 {
+  margin: 18px 0 12px;
+  color: #874b35;
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
+.greeting-message,
+.appreciation-message,
+.closing-message {
+  max-width: 390px;
+  margin: 13px auto;
+  color: #573c30;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.technology-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 13px 0;
+}
+
+.technology-list span {
+  padding: 6px 11px;
+  border: none;
+  border-radius: 18px;
+  background: #a85c3c;
+  color: #fff8e9;
+  font-family: Georgia, serif;
+  font-size: 9px;
+  font-weight: 700;
+  box-shadow: 0 3px 6px rgba(100, 54, 35, 0.15);
+}
+
+.music-button {
+  margin: 8px 0;
+  padding: 9px 17px;
+  border: none;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #e8b33f, #b96d35);
+  color: #fffaf0;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(160, 103, 40, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.music-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(160, 103, 40, 0.3);
+}
+
+.closing-message {
+  margin-top: 13px;
+  font-style: italic;
+}
+
+.signature {
+  margin-top: 24px;
+}
+
+.signature p {
+  color: #754b38;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.signature h3 {
+  margin-top: 7px;
+  color: #874b35;
+  font-family: Georgia, serif;
+  font-size: 13px;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes decorationGlow {
+  from {
+    opacity: 0.7;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .greeting-page {
+    padding: 20px 12px;
+  }
+
+  .greeting-card {
+    padding: 27px 19px;
+  }
+
+  .greeting-message,
+  .appreciation-message,
+  .closing-message {
+    font-size: 11px;
+  }
+}
+
+/* Greeting card and footer vertical layout */
+.greeting-page {
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* Greeting footer */
+.greeting-footer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 900px;
+  padding: 8px 15px 15px;
+  text-align: center;
+  color: #754b38;
+  font-family: Georgia, serif;
+}
+
+.greeting-footer p {
+  margin: 7px 0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.greeting-footer p:nth-child(2) {
+  color: #874b35;
+  font-weight: 600;
+}
+
+.greeting-footer p:last-child {
+  margin-top: 12px;
+  color: #855a40;
+  font-size: 10px;
+}
+
+/* Technology caption */
+.technology-heading {
+  margin-top: 18px;
+  color: #874b35;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .greeting-footer {
+    padding: 5px 12px 15px;
+  }
+
+  .greeting-footer p {
+    font-size: 10px;
+  }
+}
+
+/* Separate full-width footer */
+.greeting-footer {
+  width: 100%;
+  max-width: none;
+  margin-top: 15px;
+  padding: 25px 20px;
+  background: #713e2d;
+  color: #fff9e9;
+  text-align: center;
+  border-top: 3px solid #d9a441;
+  box-shadow: 0 -4px 15px rgba(80, 42, 25, 0.12);
+}
+
+.greeting-footer p {
+  margin: 8px auto;
+  color: #fff4df;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.greeting-footer p:nth-child(2) {
+  color: #f3d28d;
+  font-weight: 600;
+}
+
+.greeting-footer p:last-child {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 244, 223, 0.25);
+  color: #e8c9ad;
+  font-size: 11px;
+}
+
+
+/* Separate full-width footer */
+.greeting-footer {
+  width: 100%;
+  max-width: none;
+  margin-top: 15px;
+  padding: 25px 20px;
+  background: #713e2d;
+  color: #fff9e9;
+  text-align: center;
+  border-top: 3px solid #d9a441;
+  box-shadow: 0 -4px 15px rgba(80, 42, 25, 0.12);
+}
+
+.greeting-footer p {
+  margin: 8px auto;
+  color: #fff4df;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.greeting-footer p:nth-child(2) {
+  color: #f3d28d;
+  font-weight: 600;
+}
+
+.greeting-footer p:last-child {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 244, 223, 0.25);
+  color: #e8c9ad;
+  font-size: 11px;
+}

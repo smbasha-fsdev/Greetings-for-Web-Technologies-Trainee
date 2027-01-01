@@ -1,0 +1,13 @@
+﻿<div class="decorations-layer" aria-hidden="true">
+  @for (decoration of decorations(); track decoration.id) {
+    <span
+      class="floating-decoration"
+      [style.left.%]="decoration.left"
+      [style.fontSize.px]="decoration.size"
+      [style.color]="decoration.color"
+      [style.animationDuration.s]="decoration.duration"
+      [style.--drift]="decoration.drift + 'px'">
+      {{ decoration.symbol }}
+    </span>
+  }
+</div>

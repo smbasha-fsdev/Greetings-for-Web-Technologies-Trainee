@@ -1,0 +1,170 @@
+﻿.home-page {
+  width: 100%;
+  padding: 45px 20px 65px;
+  background: linear-gradient(180deg, #fffaf0, #fff1d6);
+}
+
+.home-hero {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 65px 25px;
+  text-align: center;
+  background: #172033;
+  color: #fffaf0;
+  border: 1px solid #d9a441;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(23, 32, 51, 0.15);
+}
+
+.eyebrow {
+  color: #f3c969;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.decorations {
+  margin: 22px 0;
+  color: #f3c969;
+  font-size: 30px;
+}
+
+.home-hero h1 {
+  margin: 15px 0;
+  font-size: clamp(34px, 6vw, 58px);
+}
+
+.home-hero h1 span {
+  color: #f3c969;
+}
+
+.home-hero h2 {
+  color: #f3c969;
+  font-size: 28px;
+}
+
+.hero-description {
+  max-width: 650px;
+  margin: 20px auto 30px;
+  color: #e0e3eb;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.primary-button {
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 7px;
+  background: #f3c969;
+  color: #172033;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.primary-button:hover {
+  background: #ffdc85;
+  transform: translateY(-3px);
+}
+
+.technology-section,
+.home-navigation {
+  max-width: 1100px;
+  margin: 55px auto 0;
+  text-align: center;
+}
+
+.technology-section h2,
+.home-navigation h2 {
+  color: #172033;
+  font-size: 26px;
+}
+
+.technology-section > p {
+  color: #626a78;
+  line-height: 1.7;
+}
+
+.technology-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.technology-list span {
+  padding: 10px 19px;
+  border: 1px solid #d9a441;
+  border-radius: 25px;
+  background: #fffdf8;
+  color: #172033;
+  font-weight: 600;
+}
+
+.navigation-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 28px;
+  text-align: left;
+}
+
+.navigation-card {
+  display: block;
+  padding: 27px;
+  border: 1px solid #ead6ad;
+  border-radius: 12px;
+  background: #fffdf8;
+  color: #252b3a;
+  text-decoration: none;
+  box-shadow: 0 5px 18px rgba(23, 32, 51, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navigation-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(23, 32, 51, 0.12);
+}
+
+.card-symbol {
+  color: #c18b28;
+  font-size: 27px;
+}
+
+.navigation-card h3 {
+  margin: 15px 0 10px;
+  color: #172033;
+}
+
+.navigation-card p {
+  color: #626a78;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (max-width: 750px) {
+  .navigation-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero {
+    padding: 45px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-page {
+    padding: 25px 12px 45px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .technology-section h2,
+  .home-navigation h2 {
+    font-size: 22px;
+  }
+}
